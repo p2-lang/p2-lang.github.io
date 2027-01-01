@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2 language guide</title><meta name="description" content="Every sentence of the P2 language with examples.">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><style>pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f0f0f0; }
+.hl .c { color: #60A0B0; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #007020; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #007020 } /* Comment.Preproc */
+.hl .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.hl .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #F00 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #00A000 } /* Generic.Inserted */
+.hl .go { color: #888 } /* Generic.Output */
+.hl .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #007020 } /* Keyword.Pseudo */
+.hl .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #902000 } /* Keyword.Type */
+.hl .m { color: #40A070 } /* Literal.Number */
+.hl .s { color: #4070A0 } /* Literal.String */
+.hl .na { color: #4070A0 } /* Name.Attribute */
+.hl .nb { color: #007020 } /* Name.Builtin */
+.hl .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.hl .no { color: #60ADD5 } /* Name.Constant */
+.hl .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #007020 } /* Name.Exception */
+.hl .nf { color: #06287E } /* Name.Function */
+.hl .nl { color: #002070; font-weight: bold } /* Name.Label */
+.hl .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #BB60D5 } /* Name.Variable */
+.hl .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #40A070 } /* Literal.Number.Bin */
+.hl .mf { color: #40A070 } /* Literal.Number.Float */
+.hl .mh { color: #40A070 } /* Literal.Number.Hex */
+.hl .mi { color: #40A070 } /* Literal.Number.Integer */
+.hl .mo { color: #40A070 } /* Literal.Number.Oct */
+.hl .sa { color: #4070A0 } /* Literal.String.Affix */
+.hl .sb { color: #4070A0 } /* Literal.String.Backtick */
+.hl .sc { color: #4070A0 } /* Literal.String.Char */
+.hl .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.hl .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #4070A0 } /* Literal.String.Double */
+.hl .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.hl .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.hl .sx { color: #C65D09 } /* Literal.String.Other */
+.hl .sr { color: #235388 } /* Literal.String.Regex */
+.hl .s1 { color: #4070A0 } /* Literal.String.Single */
+.hl .ss { color: #517918 } /* Literal.String.Symbol */
+.hl .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #06287E } /* Name.Function.Magic */
+.hl .vc { color: #BB60D5 } /* Name.Variable.Class */
+.hl .vg { color: #BB60D5 } /* Name.Variable.Global */
+.hl .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.hl .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.hl .il { color: #40A070 } /* Literal.Number.Integer.Long */</style><link rel="stylesheet" href="assets/site.css"></head>
+<body><header class="wrap"><nav class="top" aria-label="Main"><a class="me" href="./"><img src="assets/favicon.svg" alt="">P2</a><a href="./#install">Download</a><a href="./#book">Book</a><a href="https://github.com/p2-lang/p2lang">GitHub</a></nav></header>
+<div class="wrap doc"><nav aria-label="Guide"><a href="#1-start">1. Start</a><a href="#2-basics">2. Basics</a><a href="#3-all-sentences">3. All sentences</a><a href="#4-predict-in-detail">4. predict in detail</a><a href="#5-a-full-research-pipeline">5. A full research pipeline</a><a href="#6-preprocessing">6. Preprocessing</a><a href="#7-figures">7. Figures</a><a href="#8-mistakes-that-p2-blocks">8. Mistakes that P2 blocks</a><a href="#9-error-messages">9. Error messages</a><a href="#10-the-p2-command">10. The p2 command</a><a href="#11-complete-examples">11. Complete examples</a><a href="#12-limits">12. Limits</a></nav><main><h1>P2 language guide</h1>
+<p>P2 is a language for machine learning. You write short English sentences. P2 turns each sentence into one line of Python and runs it.</p>
+<div class="hl"><pre><span></span><span class="k">seed</span> <span class="mi">42</span>
+<span class="k">load</span> <span class="kp">dataset</span> <span class="n">digits</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="k">predict</span> <span class="n">target</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">using</span> <span class="n">logistic</span> <span class="n">regression</span><span class="p">,</span> <span class="n">random</span> <span class="n">forest</span> <span class="kp">folds</span> <span class="mi">3</span> <span class="kp">as</span> <span class="n">result</span>
+</pre></div>
+
+
+<p>Three rules explain the whole language:</p>
+<ol>
+<li><strong>Every Python line works in P2.</strong> You can use any Python library in the same file.</li>
+<li><strong>A P2 sentence starts with a P2 word</strong> such as <code>load</code>, <code>clean</code> or <code>predict</code>.</li>
+<li><strong>P2 never lets test rows teach the model.</strong> When it can fix such a mistake it fixes it and tells you. When it cannot, it stops.</li>
+</ol>
+<h2 id="1-start">1. Start</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kaggle, Colab, Jupyter</td>
+<td>Write these two lines in the first cell: <code>!pip install p2lang</code> and <code>%load_ext p2lang</code></td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td><code>pip install p2lang</code>. Then <code>p2</code> opens the prompt and <code>p2 run file.p2</code> runs a file</td>
+</tr>
+<tr>
+<td>VS Code (Visual Studio Code) and VSCodium</td>
+<td>Install <code>p2-language-1.0.0.vsix</code> with <strong>Extensions &gt; ... &gt; Install from VSIX</strong>, open a <code>.p2</code> file and press the play button</td>
+</tr>
+<tr>
+<td>PyCharm and other editors</td>
+<td>Write the file there and run <code>p2 run file.p2</code> in its terminal</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first P2 sentence must stand in the cell after <code>%load_ext p2lang</code>.</p>
+<p><code>pip install p2lang</code> brings everything for tables, classic text models, PDF files and figures. For deep models on your own computer write <code>pip install "p2lang[all]"</code>. Kaggle and Colab have these large libraries already.</p>
+<p>On your own computer write <code>p2 always on</code> in the terminal once. Then every new notebook understands P2 from the start, without <code>%load_ext</code>.</p>
+<h2 id="2-basics">2. Basics</h2>
+<p>These parts are the same as in Python. If you know Python you already know them.</p>
+<h3>Comments</h3>
+<div class="hl"><pre><span></span><span class="c1"># This line is a note. P2 does not run it.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hello, P2"</span><span class="p">)</span>   <span class="c1"># a note can also stand after code</span>
+</pre></div>
+
+
+<h3>Variables</h3>
+<p>A variable is a name for a value. You make it with <code>=</code> or with <code>as</code> in a P2 sentence.</p>
+<div class="hl"><pre><span></span><span class="n">age</span> <span class="o">=</span> <span class="mi">23</span>
+<span class="n">age</span> <span class="o">=</span> <span class="n">age</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="k">load</span> <span class="kp">dataset</span> <span class="n">iris</span> <span class="kp">as</span> <span class="n">flowers</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">age</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">flowers</span><span class="p">))</span>
+</pre></div>
+
+
+<ul>
+<li>A name may have letters of any script, numbers and <code>_</code>. It may not start with a number.</li>
+<li><code>Age</code> and <code>age</code> are two different names.</li>
+<li>You do not write the type. P2 finds it from the value.</li>
+<li>A name can get a new value of another type later.</li>
+<li>P2 words can still be names: <code>load = 3</code> is allowed.</li>
+</ul>
+<div class="hl"><pre><span></span><span class="n">নাম</span> <span class="o">=</span> <span class="s2">"ঢাকা"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"শহর:"</span><span class="p">,</span> <span class="n">নাম</span><span class="p">)</span>
+</pre></div>
+
+
+<h3>Data types</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole number (<code>int</code>)</td>
+<td><code>23</code></td>
+<td>counting</td>
+</tr>
+<tr>
+<td>Decimal number (<code>float</code>)</td>
+<td><code>0.85</code></td>
+<td>measuring</td>
+</tr>
+<tr>
+<td>Text (<code>str</code>)</td>
+<td><code>"Dhaka"</code> or <code>'ঢাকা'</code></td>
+<td>words, file names</td>
+</tr>
+<tr>
+<td>Yes/no (<code>bool</code>)</td>
+<td><code>True</code>, <code>False</code></td>
+<td>choices</td>
+</tr>
+<tr>
+<td>No value (<code>None</code>)</td>
+<td><code>None</code></td>
+<td>nothing here yet</td>
+</tr>
+<tr>
+<td>List (<code>list</code>)</td>
+<td><code>[80, 91, 77]</code></td>
+<td>values in order, can change</td>
+</tr>
+<tr>
+<td>Tuple (<code>tuple</code>)</td>
+<td><code>(224, 224)</code></td>
+<td>values in order, cannot change</td>
+</tr>
+<tr>
+<td>Dictionary (<code>dict</code>)</td>
+<td><code>{"age": 23}</code></td>
+<td>values found by name</td>
+</tr>
+<tr>
+<td>Set (<code>set</code>)</td>
+<td><code>{"a", "b"}</code></td>
+<td>different values without order</td>
+</tr>
+<tr>
+<td><strong>Table</strong></td>
+<td><code>load "a.csv" as df</code></td>
+<td>rows and columns (a pandas DataFrame)</td>
+</tr>
+<tr>
+<td><strong>Image table</strong></td>
+<td><code>load images from "folder" as data</code></td>
+<td>a table with an <code>image</code> column and a <code>label</code> column</td>
+</tr>
+<tr>
+<td><strong>Result</strong></td>
+<td><code>predict ... as result</code></td>
+<td>the trained model with its scores and figures</td>
+</tr>
+</tbody>
+</table></div>
+<p>A table column can hold numbers, categories (short words), running text, dates, yes/no values or image files. P2 looks at the values and prepares each kind in the right way.</p>
+<p>What you can ask a result:</p>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">dataset</span> <span class="n">iris</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="k">predict</span> <span class="n">target</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">using</span> <span class="n">knn</span> <span class="kp">folds</span> <span class="mi">3</span> <span class="kp">as</span> <span class="n">result</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">best</span><span class="p">)</span>                     <span class="c1"># name of the winner</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">test_scores</span><span class="p">[</span><span class="s2">"f1"</span><span class="p">])</span>        <span class="c1"># one test score</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">table</span><span class="p">)</span>                    <span class="c1"># all models, as a table</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">features</span><span class="p">)</span>                 <span class="c1"># columns the model used</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">fixes</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">warnings</span><span class="p">)</span>   <span class="c1"># what P2 changed or noticed</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>      <span class="c1"># answers for new rows</span>
+</pre></div>
+
+
+<h3>Operators</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Signs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arithmetic</td>
+<td><code>+  -  *  /  //</code> (whole part) <code>%</code> (rest) <code>**</code> (power)</td>
+</tr>
+<tr>
+<td>Compare</td>
+<td><code>==  !=  &lt;  &gt;  &lt;=  &gt;=</code></td>
+</tr>
+<tr>
+<td>Logic</td>
+<td><code>and  or  not</code></td>
+</tr>
+<tr>
+<td>Inside</td>
+<td><code>in</code>, <code>not in</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Choices and loops</h3>
+<div class="hl"><pre><span></span><span class="n">score</span> <span class="o">=</span> <span class="mf">0.86</span>
+<span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="mf">0.9</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"very good"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="mf">0.8</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"good"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"try again"</span><span class="p">)</span>
+
+<span class="k">load</span> <span class="kp">dataset</span> <span class="n">iris</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="k">for</span> <span class="n">limit</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]:</span>
+    <span class="n">long</span> <span class="o">=</span> <span class="n">df</span>
+    <span class="k">keep</span> <span class="kp">rows</span> <span class="ow">in</span> <span class="n">long</span> <span class="kp">where</span> <span class="n">sepal_length_cm</span> <span class="o">&gt;</span> <span class="kp">limit</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">long</span><span class="p">))</span>
+</pre></div>
+
+
+<p>In a condition or formula, a name means the column of the table first. If there is no such column, it means your variable (<code>limit</code> here).</p>
+<div class="hl"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</pre></div>
+
+
+<p>The lines inside a choice, loop or function start with 4 spaces.</p>
+<h3>Functions</h3>
+<div class="hl"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">model_count</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+    <span class="k">load</span> <span class="kp">dataset</span> <span class="n">wine</span> <span class="kp">as</span> <span class="n">df</span>
+    <span class="k">predict</span> <span class="n">target</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">using</span> <span class="n">extra</span> <span class="n">trees</span> <span class="kp">folds</span> <span class="mi">3</span> <span class="kp">as</span> <span class="n">result</span>
+    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">test_scores</span><span class="p">[</span><span class="s2">"accuracy"</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">train</span><span class="p">(</span><span class="s2">"wine"</span><span class="p">))</span>
+</pre></div>
+
+
+<p>A variable made inside a function lives only inside it.</p>
+<h3>Classes</h3>
+<div class="hl"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Study</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">table</span> <span class="o">=</span> <span class="n">table</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="p">)</span>
+
+<span class="k">load</span> <span class="kp">dataset</span> <span class="n">iris</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Study</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+</pre></div>
+
+
+<h3>Several files</h3>
+<p>Put <code>helpers.p2</code> next to your program and write <code>import helpers</code>. If <code>helpers.py</code> also exists, Python's file is used.</p>
+<h3>Handling a failure</h3>
+<div class="hl"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">p2lang</span><span class="w"> </span><span class="kn">import</span> <span class="n">P2Error</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">load</span> <span class="s2">"missing.csv"</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="k">except</span> <span class="n">P2Error</span> <span class="k">as</span> <span class="n">problem</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Not loaded:"</span><span class="p">,</span> <span class="n">problem</span><span class="p">)</span>
+</pre></div>
+
+
+<h2 id="3-all-sentences">3. All sentences</h2>
+<p>Words in capital letters below are yours to choose. Parts in <code>[ ]</code> may be left out. The exact grammar is in <a href="https://github.com/p2-lang/p2lang/blob/main/docs/grammar.ebnf">grammar.ebnf</a>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seed 42</code></td>
+<td>same random choices every time (42 is also the default)</td>
+</tr>
+<tr>
+<td><code>load "FILE" as NAME</code></td>
+<td>csv, tsv, txt, xlsx, json, jsonl, parquet, pdf (one row per page)</td>
+</tr>
+<tr>
+<td><code>load dataset iris as NAME</code></td>
+<td>iris, wine, digits, breast cancer, diabetes</td>
+</tr>
+<tr>
+<td><code>load images from "FOLDER" as NAME</code></td>
+<td>every image below the folder; the class folder becomes <code>label</code></td>
+</tr>
+<tr>
+<td><code>load pdfs from "FOLDER" as NAME</code></td>
+<td>one row per PDF with its text</td>
+</tr>
+<tr>
+<td><code>load model "FILE.joblib" as NAME</code></td>
+<td>open a saved result</td>
+</tr>
+<tr>
+<td><code>attach images from "FOLDER" to TABLE using COLUMN</code></td>
+<td>connect a table with file names to its images</td>
+</tr>
+<tr>
+<td><code>attach masks from "FOLDER" to TABLE</code></td>
+<td>give every image the mask with the same file name, also with an ending such as <code>_mask</code></td>
+</tr>
+<tr>
+<td><code>show NAME [first 10 rows]</code></td>
+<td>look at a table or result</td>
+</tr>
+<tr>
+<td><code>describe TABLE</code></td>
+<td>types, missing values and examples of every column</td>
+</tr>
+<tr>
+<td><code>draw with plotly [scale 4] [width 920] [without titles] [html]</code></td>
+<td>size of all figures and of their PNG files</td>
+</tr>
+<tr>
+<td><code>explore TABLE [for COLUMN] [save to "FOLDER"]</code></td>
+<td>many separate EDA figures</td>
+</tr>
+<tr>
+<td><code>clean TABLE</code></td>
+<td>trim spaces, numbers written as text, empty columns, repeated rows</td>
+</tr>
+<tr>
+<td><code>find copies in TABLE as NAME [save to "FOLDER"]</code></td>
+<td>table of copied images (with a figure) or copied texts, exact and near</td>
+</tr>
+<tr>
+<td><code>keep rows in TABLE where CONDITION</code></td>
+<td>filter</td>
+</tr>
+<tr>
+<td><code>drop COLUMN, COLUMN from TABLE</code></td>
+<td>remove columns</td>
+</tr>
+<tr>
+<td><code>add COLUMN = FORMULA to TABLE</code></td>
+<td>new column from values of the same row</td>
+</tr>
+<tr>
+<td><code>preprocess COLUMN in TABLE using STEPS [save to "FOLDER"]</code></td>
+<td>image or text steps</td>
+</tr>
+<tr>
+<td><code>predict COLUMN from TABLE ... as NAME</code></td>
+<td>train, compare, choose and test</td>
+</tr>
+<tr>
+<td><code>predict COLUMN, COLUMN from TABLE ... as NAME</code></td>
+<td>the same for several answers, one after another</td>
+</tr>
+<tr>
+<td><code>research COLUMN from TABLE ... [skipping ablate, stress] save to "FOLDER" as NAME</code></td>
+<td>the whole pipeline: look, train, test, validate, ablate, stress, cost and report</td>
+</tr>
+<tr>
+<td><code>compare NAME</code></td>
+<td>table of all models</td>
+</tr>
+<tr>
+<td><code>explain NAME</code></td>
+<td>most useful columns</td>
+</tr>
+<tr>
+<td><code>validate NAME [against "MODEL"] [times 5000] [as TESTS]</code></td>
+<td>statistical tests between the models</td>
+</tr>
+<tr>
+<td><code>ablate NAME without PART, PART [with SETTING = VALUE] [seeds 42] as STUDY</code></td>
+<td>ablation study</td>
+</tr>
+<tr>
+<td><code>stress NAME [with noise, missing] [as TESTS]</code></td>
+<td>the score when the inputs get worse</td>
+</tr>
+<tr>
+<td><code>test NAME on TABLE as OUTSIDE</code></td>
+<td>test the finished model on data from another place</td>
+</tr>
+<tr>
+<td><code>calibrate NAME</code></td>
+<td>honest class scores</td>
+</tr>
+<tr>
+<td><code>take "MODEL" from NAME as OTHER</code></td>
+<td>the result of a model that did not win</td>
+</tr>
+<tr>
+<td><code>measure cost of NAME</code></td>
+<td>size and speed of every model</td>
+</tr>
+<tr>
+<td><code>report NAME to "FOLDER"</code></td>
+<td>all tables and figures for a paper</td>
+</tr>
+<tr>
+<td><code>measure leakage of NAME [times 10]</code></td>
+<td>how false the score would be without P2's repairs</td>
+</tr>
+<tr>
+<td><code>expect f1 of NAME above 0.8</code></td>
+<td>stop when the model is not good enough (<code>above</code> or <code>below</code>)</td>
+</tr>
+<tr>
+<td><code>plot KIND of ...</code></td>
+<td>one figure</td>
+</tr>
+<tr>
+<td><code>plot all of NAME [save to "FOLDER"]</code></td>
+<td>every figure that fits the result</td>
+</tr>
+<tr>
+<td><code>plot preparation of NAME [save to "FOLDER"]</code></td>
+<td>before and after each data step</td>
+</tr>
+<tr>
+<td><code>apply RESULT to TABLE as NAME [save to "FOLDER"]</code></td>
+<td>answers for new rows; the folder is only for masks</td>
+</tr>
+<tr>
+<td><code>save NAME to "FILE"</code></td>
+<td>result: joblib, csv, tex, txt; tests and studies: csv, tex, txt, xlsx; table: csv, xlsx, parquet, json</td>
+</tr>
+</tbody>
+</table></div>
+<p>A column name with spaces goes in quotes: <code>drop "air pressure" from df</code>. Inside <code>where</code> and <code>add</code> quotes mean text, so rename such a column first: <code>df = df.rename(columns={"air pressure": "pressure"})</code>.</p>
+<p>A sentence can be long. Lines below it that start with more spaces belong to it:</p>
+<div class="hl"><pre><span></span><span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span>
+    <span class="n">using</span> <span class="n">random</span> <span class="n">forest</span><span class="p">,</span> <span class="n">xgboost</span>
+    <span class="n">without</span> <span class="n">name</span><span class="p">,</span> <span class="n">ticket</span>
+    <span class="n">folds</span> <span class="mi">5</span>
+    <span class="k">as</span> <span class="n">result</span>
+</pre></div>
+
+
+<h2 id="4-predict-in-detail">4. <code>predict</code> in detail</h2>
+<p><code>predict</code> does this in order:</p>
+<ol>
+<li>Finds the kind of task. Text or up to 20 whole numbers means <strong>classes</strong>. Other numbers mean <strong>amounts</strong>.</li>
+<li>Leaves out ID columns, row numbers and columns that give away the answer.</li>
+<li>Keeps rows with the same ID, and copies of one row, text or image, on the same side.</li>
+<li>Puts 20% of the rows away as test rows. When rows close in time tell on each other, these are the newest rows.</li>
+<li>Trains every model on the other rows with cross-validation (deep models: one validation part).</li>
+<li>Chooses the winner. The test rows are not used for this.</li>
+<li>Tests only the winner, once, and gives a 95% interval.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Words</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>using A, B</code></td>
+<td>models to compare</td>
+<td>linear model, random forest, gradient boosting</td>
+</tr>
+<tr>
+<td><code>without a, b</code></td>
+<td>do not use these columns</td>
+<td></td>
+</tr>
+<tr>
+<td><code>trusting a</code></td>
+<td>use a column P2 would leave out</td>
+<td></td>
+</tr>
+<tr>
+<td><code>group by id</code></td>
+<td>rows that must stay together</td>
+<td>found by itself, see part 8</td>
+</tr>
+<tr>
+<td><code>in order of date</code></td>
+<td>train on older rows, test on the newest</td>
+<td>by itself when P2 finds that it matters</td>
+</tr>
+<tr>
+<td><code>shuffled</code></td>
+<td>random split although there are dates</td>
+<td></td>
+</tr>
+<tr>
+<td><code>treat as numbers</code></td>
+<td>the answer is an amount or a scale, such as 1 to 10 stars</td>
+<td>up to 20 whole numbers are classes</td>
+</tr>
+<tr>
+<td><code>treat as classes</code></td>
+<td>each different number is a class</td>
+<td></td>
+</tr>
+<tr>
+<td><code>test 20%</code></td>
+<td>size of the test part</td>
+<td>20%</td>
+</tr>
+<tr>
+<td><code>folds 5</code></td>
+<td>parts for cross-validation</td>
+<td>5, deep models 1</td>
+</tr>
+<tr>
+<td><code>tune 20</code></td>
+<td>settings to try for each classic model</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>scored by auc</code></td>
+<td>score that chooses the winner</td>
+<td>f1 for classes, r2 for amounts</td>
+</tr>
+<tr>
+<td><code>prepare with STEPS</code></td>
+<td>data steps learned from training rows only</td>
+<td>fill median, scale standard, encode onehot</td>
+</tr>
+<tr>
+<td><code>epochs 10</code></td>
+<td>rounds of training (deep)</td>
+<td>10 images, 4 text, 8 both</td>
+</tr>
+<tr>
+<td><code>batch 32</code></td>
+<td>rows at a time (deep)</td>
+<td>32 images, 16 text</td>
+</tr>
+<tr>
+<td><code>image size 224</code></td>
+<td>pixels (deep)</td>
+<td>224</td>
+</tr>
+<tr>
+<td><code>learning rate 0.0001</code></td>
+<td>step size (deep)</td>
+<td>0.0001 images, 0.00002 text</td>
+</tr>
+<tr>
+<td><code>flip</code></td>
+<td>also train on mirrored images (deep)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>proposed</code>, <code>seeds</code>, <code>validation</code>, <code>split by</code>, <code>folds by</code>, <code>train with</code>, <code>augment with</code>, <code>runs in</code>, <code>time limit</code></td>
+<td>see part 5</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Scores for classes: <code>f1</code>, <code>accuracy</code>, <code>auc</code>, <code>precision</code>, <code>recall</code>, <code>mcc</code>. For amounts: <code>r2</code>, <code>rmse</code>, <code>mae</code>. For masks: <code>dice</code>, <code>iou</code>, <code>precision</code>, <code>recall</code>.</p>
+<p>The words may stand in any order. A sentence can also follow Python on the same line: <code>if ready: load "a.csv" as df</code>.</p>
+<h3>Models</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classic</td>
+<td>random forest, extra trees, decision tree, logistic regression, linear regression, linear model, ridge, lasso, xgboost, lightgbm, gradient boosting, svm, knn, naive bayes, neural network, catboost, adaboost, bagging, linear svm, discriminant analysis, elastic net</td>
+</tr>
+<tr>
+<td>Images</td>
+<td>resnet18, resnet34, resnet50, resnet101, resnet152, resnext50, seresnet50, regnet, densenet121, densenet169, densenet201, vgg16, vgg19, alexnet, googlenet, squeezenet, shufflenet, inception v3, inception resnet, xception, mobilenet, mobilenet v2, ghostnet, efficientnet b0, efficientnet b1, efficientnet b2, efficientnet b3, efficientnet b4, efficientnet b5, efficientnet b6, efficientnet b7, efficientnet v2, convnext, convnext tiny, convnext small, convnext base, vit, vit tiny, vit base, dinov2, deit, deit base, beit, swin, swin tiny, swin small, swin base, maxvit, coatnet, mobilevit, mixer, or any timm or torchvision name in quotes</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>bert, bert large, distilbert, roberta, roberta large, albert, electra, deberta, biobert, scibert, multilingual bert, xlm roberta, xlm roberta large, banglabert, banglabert large, banglabert small, bangla bert, indic bert, muril, or any Hugging Face name in quotes with a <code>/</code></td>
+</tr>
+<tr>
+<td>Joined</td>
+<td><code>resnet50 + banglabert</code>, <code>resnet50 + table</code>, <code>resnet50 + banglabert + table</code></td>
+</tr>
+<tr>
+<td>Masks</td>
+<td><code>unet</code>, <code>unet + resnet34</code> or another image model as encoder</td>
+</tr>
+<tr>
+<td>Your own</td>
+<td>any scikit-learn style object or PyTorch network: <code>using MyModel(depth=3)</code>, see part 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>resnet50 from scratch</code> trains without ready-made weights.</p>
+<h3>Several answers</h3>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">dataset</span> <span class="n">iris</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="k">predict</span> <span class="n">petal_length_cm</span><span class="p">,</span> <span class="n">petal_width_cm</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">using</span> <span class="n">linear</span> <span class="kp">model</span> <span class="kp">folds</span> <span class="mi">3</span> <span class="kp">as</span> <span class="n">results</span>
+<span class="k">compare</span> <span class="n">results</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"petal_width_cm"</span><span class="p">]</span><span class="o">.</span><span class="n">test_scores</span><span class="p">[</span><span class="s2">"r2"</span><span class="p">])</span>
+</pre></div>
+
+
+<p>P2 trains for each answer on its own. The other answers are not used as inputs, because they are not known for new rows. <code>compare</code>, <code>explain</code>, <code>measure</code>, <code>expect</code>, <code>plot</code>, <code>apply</code> and <code>save</code> work on all answers at once; file names get the name of the answer. Take one answer with <code>results["name"]</code>.</p>
+<h3>Rows in order of time</h3>
+<div class="hl"><pre><span></span><span class="k">predict</span> <span class="n">price</span> <span class="kp">from</span><span class="w"> </span><span class="nn">sales</span> <span class="ow">in</span> <span class="kp">order</span> <span class="kp">of</span> <span class="n">date</span> <span class="kp">as</span> <span class="n">result</span>
+</pre></div>
+
+
+<p>P2 trains on older rows and tests on the newest 20%. In cross-validation every check also lies after its training rows. P2 does this by itself when a small test model gains from seeing neighbouring days. Dates written as text are understood when the day and the month cannot be mixed up: <code>2026-01-31</code> or <code>31/01/2026</code>, but <code>03/04/2026</code> only when another row makes it clear.</p>
+<h3>Masks: an answer for every pixel</h3>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">images</span> <span class="kp">from</span><span class="w"> </span><span class="s2">"retina/images"</span> <span class="kp">as</span> <span class="n">data</span>
+<span class="k">attach</span> <span class="kp">masks</span> <span class="kp">from</span><span class="w"> </span><span class="s2">"retina/masks"</span> <span class="kp">to</span> <span class="n">data</span>
+<span class="k">predict</span> <span class="n">mask</span> <span class="kp">from</span><span class="w"> </span><span class="nn">data</span> <span class="kp">using</span> <span class="n">unet</span><span class="p">,</span> <span class="n">unet</span> <span class="o">+</span> <span class="n">resnet34</span> <span class="kp">epochs</span> <span class="mi">30</span> <span class="n">image</span> <span class="kp">size</span> <span class="mi">256</span> <span class="n">flip</span> <span class="kp">as</span> <span class="n">result</span>
+<span class="k">plot</span> <span class="kp">masks</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">as</span> <span class="s2">"masks.png"</span>
+<span class="k">apply</span> <span class="n">result</span> <span class="kp">to</span> <span class="n">new_images</span> <span class="kp">as</span> <span class="n">answers</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"new_masks"</span>
+</pre></div>
+
+
+<p><code>unet</code> starts from nothing. <code>unet + resnet34</code> uses a trained encoder; most image models of the table above work here, but not vit, deit and swin. A mask file has one plain colour for each class and black for the background. Scores are counted for each image at its full size and then averaged. The baseline is the average mask of the training images. Copies, groups and the test memory are handled as everywhere else.</p>
+<h2 id="5-a-full-research-pipeline">5. A full research pipeline</h2>
+<p>One sentence does the whole study:</p>
+<div class="hl"><pre><span></span><span class="k">research</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span>
+    <span class="n">using</span> <span class="n">random</span> <span class="n">forest</span><span class="p">,</span> <span class="n">xgboost</span><span class="p">,</span> <span class="n">svm</span>
+    <span class="n">proposed</span> <span class="n">MyNet</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span> <span class="n">called</span> <span class="s2">"My-Net"</span>
+    <span class="n">seeds</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">123</span> <span class="n">folds</span> <span class="mi">5</span>
+    <span class="k">save</span> <span class="kp">to</span> <span class="s2">"study"</span>
+    <span class="k">as</span> <span class="n">result</span>
+</pre></div>
+
+
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>The same step as a sentence of its own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. explore</td>
+<td>all figures of a first look, in <code>study/eda</code></td>
+<td><code>explore df for label save to "study/eda"</code></td>
+</tr>
+<tr>
+<td>2. predict</td>
+<td>split, prepare, train, choose and test once</td>
+<td><code>predict label from df ... as result</code></td>
+</tr>
+<tr>
+<td>3. validate</td>
+<td>statistical tests between the models</td>
+<td><code>validate result</code></td>
+</tr>
+<tr>
+<td>4. ablate</td>
+<td>takes away each part. With more than 12 columns only the 8 most useful ones, for a network the 3 most useful ones and its yes/no switches</td>
+<td><code>ablate result without ... as study</code></td>
+</tr>
+<tr>
+<td>5. stress</td>
+<td>the score with worse inputs</td>
+<td><code>stress result</code></td>
+</tr>
+<tr>
+<td>6. cost</td>
+<td>size and speed</td>
+<td><code>measure cost of result</code></td>
+</tr>
+<tr>
+<td>7. report</td>
+<td>all tables, figures and settings in one folder</td>
+<td><code>report result to "study"</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>research</code> takes every word that <code>predict</code> takes.</li>
+<li>When P2 repaired something, it also measures how false the score would have been.</li>
+<li>Leave steps out with <code>skipping ablate, stress</code>. The names are <code>explore</code>, <code>validate</code>, <code>ablate</code>, <code>stress</code> and <code>cost</code>.</li>
+<li>Image and text networks are not taken apart by themselves, because every part costs a whole training. Write the <code>ablate</code> sentence yourself.</li>
+<li>Two things stay your work: testing on data from another place and knowing what your columns mean.</li>
+</ul>
+<p>Every step is also a sentence of its own. Use them when you want to choose more yourself.</p>
+<div class="hl"><pre><span></span><span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span>
+    <span class="n">using</span> <span class="n">random</span> <span class="n">forest</span><span class="p">,</span> <span class="n">xgboost</span><span class="p">,</span> <span class="n">svm</span>
+    <span class="n">seeds</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">123</span>
+    <span class="n">folds</span> <span class="mi">5</span>
+    <span class="k">as</span> <span class="n">result</span>
+
+<span class="k">validate</span> <span class="n">result</span> <span class="kp">as</span> <span class="n">tests</span>                                  <span class="c1"># is the winner really better?</span>
+<span class="k">ablate</span> <span class="n">result</span> <span class="kp">without</span> <span class="n">temperature</span><span class="p">,</span> <span class="n">speed</span> <span class="kp">as</span> <span class="n">study</span>          <span class="c1"># which part helps?</span>
+<span class="k">stress</span> <span class="n">result</span>                                             <span class="c1"># what if the inputs are bad?</span>
+<span class="k">calibrate</span> <span class="n">result</span>                                          <span class="c1"># are the probabilities honest?</span>
+<span class="k">measure</span> <span class="n">cost</span> <span class="kp">of</span> <span class="n">result</span>                                    <span class="c1"># how big and how fast?</span>
+<span class="k">test</span> <span class="n">result</span> <span class="kp">on</span> <span class="n">other_place</span> <span class="kp">as</span> <span class="n">outside</span>                     <span class="c1"># does it work elsewhere?</span>
+<span class="k">report</span> <span class="n">result</span> <span class="kp">to</span> <span class="s2">"paper"</span>                                  <span class="c1"># all tables and figures in one folder</span>
+</pre></div>
+
+
+<h3>Several seeds, epochs and other settings with commas</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Words</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seeds 42, 7, 123</code></td>
+<td>every model is trained with each seed. The scores are mean ± standard deviation. The final answer is the mean answer of all seeds. The split of the rows stays the same (<code>seed 42</code> changes the split)</td>
+</tr>
+<tr>
+<td><code>epochs 10, 20</code></td>
+<td>both are tried and compared. The same works for <code>batch 16, 32</code>, <code>image size 224, 384</code> and <code>learning rate 0.001, 0.0001</code>. Every combination becomes one model</td>
+</tr>
+<tr>
+<td><code>validation 15%</code></td>
+<td>size of the validation part when there are no folds</td>
+</tr>
+<tr>
+<td><code>split by part</code></td>
+<td>a column of yours says <code>train</code>, <code>validation</code> or <code>test</code> for every row</td>
+</tr>
+<tr>
+<td><code>folds by fold</code></td>
+<td>a column of yours holds the fold numbers</td>
+</tr>
+<tr>
+<td><code>runs in "runs"</code></td>
+<td>finished deep trainings are kept in this folder. When the notebook stops, run it again and P2 goes on where it was</td>
+</tr>
+<tr>
+<td><code>time limit 9 hours</code></td>
+<td>no new deep training starts after this time. Kaggle stops a notebook after 12 hours</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Any model</h3>
+<div class="hl"><pre><span></span><span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span>
+    <span class="n">using</span> <span class="n">random</span> <span class="n">forest</span> <span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">max_depth</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span> <span class="n">called</span> <span class="s2">"Big forest"</span><span class="p">,</span>
+          <span class="n">xgboost</span> <span class="p">(</span><span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.05</span><span class="p">),</span>
+          <span class="n">HistGradientBoostingClassifier</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+    <span class="k">as</span> <span class="n">result</span>
+</pre></div>
+
+
+<ul>
+<li>Settings of a model go in brackets, with a name for each. For deep models: <code>resnet50 (epochs=5, lr=0.0003, ema=0.99)</code>.</li>
+<li><code>called "Name"</code> gives the name for tables and figures.</li>
+<li><code>proposed MODEL</code> marks your own new model. <code>validate</code> then compares it with all others, and <code>ablate</code> takes it apart. P2 still says honestly when another model wins.</li>
+</ul>
+<p><strong>Your own PyTorch network</strong> goes into the sentence like any other model:</p>
+<div class="hl"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GateNet</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">classes</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">gate</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gate</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span> <span class="k">if</span> <span class="n">gate</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="n">classes</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gate</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gate</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">last</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+
+<span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span>
+    <span class="n">using</span> <span class="n">random</span> <span class="n">forest</span><span class="p">,</span> <span class="n">xgboost</span>
+    <span class="n">proposed</span> <span class="n">GateNet</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span> <span class="n">called</span> <span class="s2">"Gate-Net"</span>
+    <span class="n">seeds</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">7</span> <span class="n">epochs</span> <span class="mi">20</span> <span class="n">batch</span> <span class="mi">64</span>
+    <span class="k">as</span> <span class="n">result</span>
+<span class="k">ablate</span> <span class="n">result</span> <span class="kp">without</span> <span class="n">gate</span> <span class="kp">with</span> <span class="n">dim</span> <span class="o">=</span> <span class="mi">16</span> <span class="kp">as</span> <span class="n">study</span>
+</pre></div>
+
+
+<ul>
+<li>P2 fills in what only P2 knows, by the name in <code>__init__</code>: <code>classes</code> (or <code>num_classes</code>), <code>columns</code> (number of prepared inputs), <code>words</code> (size of the vocabulary), <code>size</code> (image size) and <code>length</code> (words in a text).</li>
+<li><code>forward</code> with one input gets the only kind of input there is. With several kinds, name them: <code>image</code>, <code>ids</code> and <code>mask</code> (text), <code>table</code>. Or take one dictionary called <code>batch</code>.</li>
+<li>Text without <code>tokenizer</code> uses a vocabulary learned from the training rows.</li>
+<li>When the network has a method <code>loss(self, out, y)</code>, P2 trains with it. <code>out</code> is everything <code>forward</code> returns, so extra outputs are allowed. The first one is the answer.</li>
+<li>For masks the network gets the pictures and returns one channel for each class, the background included.</li>
+<li>A function that returns a network works too.</li>
+</ul>
+<h3>Training settings: <code>train with</code></h3>
+<div class="hl"><pre><span></span><span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">data</span> <span class="kp">using</span> <span class="n">vit</span><span class="p">,</span> <span class="s2">"swin_base_patch4_window7_224"</span>
+    <span class="n">train</span> <span class="k">with</span> <span class="n">optimizer</span> <span class="n">adamw</span><span class="p">,</span> <span class="n">schedule</span> <span class="n">cosine</span><span class="p">,</span> <span class="n">warmup</span> <span class="mi">10</span><span class="o">%</span><span class="p">,</span> <span class="n">weight</span> <span class="n">decay</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">label</span> <span class="n">smoothing</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">ema</span> <span class="mf">0.99</span><span class="p">,</span> <span class="n">loss</span> <span class="n">focal</span><span class="p">,</span> <span class="n">patience</span> <span class="mi">5</span>
+    <span class="n">augment</span> <span class="k">with</span> <span class="n">flip</span><span class="p">,</span> <span class="n">rotate</span> <span class="mi">15</span><span class="p">,</span> <span class="n">color</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">erase</span> <span class="mi">25</span><span class="o">%</span><span class="p">,</span> <span class="n">mixup</span> <span class="mf">0.2</span>
+    <span class="k">as</span> <span class="n">result</span>
+</pre></div>
+
+
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>optimizer</code></td>
+<td>adamw, adam, sgd, rmsprop, nadam, radam or your function <code>f(parameters)</code></td>
+<td>adamw</td>
+</tr>
+<tr>
+<td><code>schedule</code></td>
+<td>cosine, linear, step, constant or your function <code>f(optimizer, steps)</code></td>
+<td>cosine</td>
+</tr>
+<tr>
+<td><code>loss</code></td>
+<td>cross entropy, focal, mse, mae, huber or your function <code>f(out, y)</code></td>
+<td>cross entropy, mse</td>
+</tr>
+<tr>
+<td><code>class weights on</code>, <code>class weights off</code></td>
+<td>rare classes count more</td>
+<td>on when one class has more than 3 times the rows of another</td>
+</tr>
+<tr>
+<td><code>label smoothing 0.1</code>, <code>logit adjustment 1</code></td>
+<td>softer answers, help for rare classes</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>weight decay 0.05</code>, <code>dropout 0.3</code>, <code>clip 1</code></td>
+<td>against learning by heart, and largest step</td>
+<td>0.01, 0.2, 1</td>
+</tr>
+<tr>
+<td><code>momentum 0.9</code></td>
+<td>for sgd and rmsprop</td>
+<td>0.9, 0</td>
+</tr>
+<tr>
+<td><code>warmup 10%</code></td>
+<td>part of the steps in which the learning rate grows</td>
+<td>10%</td>
+</tr>
+<tr>
+<td><code>ema 0.99</code></td>
+<td>the kept network is a moving average of the steps</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>patience 5</code></td>
+<td>stop after 5 epochs without progress</td>
+<td>a third of the epochs, at least 3</td>
+</tr>
+<tr>
+<td><code>accumulate 4</code></td>
+<td>4 small batches count as one large batch</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>freeze</code>, <code>freeze 6</code></td>
+<td>the trained encoder, or its first 6 blocks, do not learn</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>layer decay 0.75</code></td>
+<td>lower layers learn slower</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>head rate</code>, <code>image rate</code>, <code>text rate</code></td>
+<td>a learning rate for each part</td>
+<td>0.001, 0.0001, 0.00002</td>
+</tr>
+<tr>
+<td><code>width 256</code>, <code>pooling mean</code></td>
+<td>size of the joined parts; how words become one vector (mean, first, max)</td>
+<td>256, mean</td>
+</tr>
+<tr>
+<td><code>length 128</code>, <code>tokenizer "NAME"</code></td>
+<td>words kept of a text; a tokenizer for your own network</td>
+<td>chosen from the training texts</td>
+</tr>
+<tr>
+<td><code>mirror test</code></td>
+<td>the answer is the mean of a picture and its mirror image</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>mixed precision off</code>, <code>workers 4</code></td>
+<td>for special cases</td>
+<td>on with a GPU, chosen</td>
+</tr>
+</tbody>
+</table></div>
+<p>For masks these work: <code>loss</code> (your function), <code>optimizer</code>, <code>weight decay</code>, <code>warmup</code>, <code>ema</code>, <code>patience</code>.</p>
+<p><strong><code>augment with</code></strong> changes the training pictures a little every time: <code>flip</code>, <code>vertical flip</code>, <code>rotate 15</code> (degrees), <code>shift 5%</code>, <code>zoom 10%</code>, <code>color 0.2</code>, <code>crop 80%</code>, <code>erase 25%</code>, <code>blur</code>, <code>noise</code>, <code>gray</code>, <code>auto</code>, <code>mixup 0.2</code>, <code>cutmix 1</code>, or your own function that takes a picture and returns one. Texts: <code>drop words 10%</code>, <code>swap words 10%</code>. <code>nothing</code> switches the changes off.</p>
+<p>Your own steps also work in <code>prepare with MyScaler()</code> (an object with <code>fit</code> and <code>transform</code>) and in <code>preprocess image in data using my_function</code>.</p>
+<h3>Statistical validation</h3>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">dataset</span> <span class="n">digits</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="k">predict</span> <span class="n">target</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">using</span> <span class="n">logistic</span> <span class="n">regression</span><span class="p">,</span> <span class="n">random</span> <span class="n">forest</span> <span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">50</span><span class="p">),</span> <span class="n">knn</span> <span class="kp">seeds</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span> <span class="kp">folds</span> <span class="mi">3</span> <span class="kp">as</span> <span class="n">result</span>
+<span class="k">validate</span> <span class="n">result</span> <span class="kp">as</span> <span class="n">tests</span>
+<span class="k">plot</span> <span class="n">statistics</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">as</span> <span class="s2">"statistics.png"</span>
+<span class="k">plot</span> <span class="n">pairs</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">as</span> <span class="s2">"pairs.png"</span>
+<span class="k">plot</span> <span class="n">ranks</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">as</span> <span class="s2">"ranks.png"</span>
+<span class="k">save</span> <span class="n">tests</span> <span class="kp">to</span> <span class="s2">"statistics.tex"</span>
+</pre></div>
+
+
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>95% bootstrap interval</td>
+<td>How sure is the score of each model?</td>
+</tr>
+<tr>
+<td>Paired bootstrap</td>
+<td>Is the difference between two models larger than luck?</td>
+</tr>
+<tr>
+<td>McNemar (classes), DeLong (auc with two classes), Wilcoxon (masks)</td>
+<td>The same question, asked row by row</td>
+</tr>
+<tr>
+<td>Sign-flip test</td>
+<td>In place of these when rows belong together (one ID), and for amounts</td>
+</tr>
+<tr>
+<td>Corrected t test of Nadeau and Bengio</td>
+<td>Does the difference return in every fold?</td>
+</tr>
+<tr>
+<td>Cochran's Q, Friedman with Nemenyi</td>
+<td>Do any of the models differ at all?</td>
+</tr>
+</tbody>
+</table></div>
+<p>All p values are corrected for many tests (Holm). P2 says <code>better</code> or <code>worse</code> only when the bootstrap and the paired test agree. <code>validate result against "knn"</code> chooses the model to compare with, <code>times 5000</code> the number of draws. The winner was chosen before on training rows, so opening the test rows for the other models does not change the choice.</p>
+<h3>Ablation study</h3>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">dataset</span> <span class="n">wine</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="k">predict</span> <span class="n">target</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">using</span> <span class="n">random</span> <span class="n">forest</span> <span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span> <span class="kp">folds</span> <span class="mi">3</span> <span class="kp">prepare</span> <span class="kp">with</span> <span class="n">clip</span> <span class="n">outliers</span><span class="p">,</span> <span class="n">balance</span> <span class="n">smote</span> <span class="kp">as</span> <span class="n">result</span>
+<span class="k">ablate</span> <span class="n">result</span> <span class="kp">without</span> <span class="n">alcohol</span><span class="p">,</span> <span class="n">color_intensity</span> <span class="o">+</span> <span class="n">hue</span> <span class="kp">called</span> <span class="s2">"color"</span><span class="p">,</span> <span class="n">balance</span> <span class="kp">with</span> <span class="n">max_depth</span> <span class="o">=</span> <span class="mi">2</span> <span class="kp">as</span> <span class="n">study</span>
+<span class="k">plot</span> <span class="n">ablation</span> <span class="kp">of</span> <span class="n">study</span> <span class="kp">save</span> <span class="kp">as</span> <span class="s2">"ablation.png"</span>
+<span class="k">save</span> <span class="n">study</span> <span class="kp">to</span> <span class="s2">"ablation.tex"</span>
+</pre></div>
+
+
+<ul>
+<li><code>without</code> takes away columns, preparation steps, training settings (<code>ema</code>, <code>mixup</code>), parts of a joined model (<code>image</code>, <code>text</code>, <code>table</code>), <code>pretraining</code>, <code>augmentation</code>, or yes/no settings of your own network.</li>
+<li><code>a + b</code> takes parts away together, <code>called</code> names them.</li>
+<li><code>with max_depth = 2, n_estimators = 20</code> tries other values, one at a time.</li>
+<li>A known part that this model never used, for example <code>ema</code> when it was trained without it, is left out with a note. If no part is left, or a name is unknown, you get an error with the list of parts.</li>
+<li>If the time limit is reached during the study, P2 shows the versions that are finished and names the missing ones.</li>
+<li><code>ablate result adding balance, clip outliers as study</code> starts without them and adds one after another.</li>
+<li><code>ablate result as study</code> takes every part away, one at a time.</li>
+<li><code>seeds 42</code> at the end uses fewer seeds and saves time.</li>
+</ul>
+<p>Every version is trained again on the same folds. The table shows the change on the validation folds and on the test rows, with interval and p value. Choose by the validation columns; the test columns are for the report.</p>
+<h3>Damaged inputs, outside data, calibration and cost</h3>
+<ul>
+<li><code>stress result</code> damages the test inputs in three strengths, without training again. Pictures: <code>noise</code>, <code>blur</code>, <code>dark</code>, <code>bright</code>, <code>contrast</code>, <code>compress</code>, <code>pixelate</code>, <code>rotate</code>, <code>cover</code>, <code>gray</code>. Tables: <code>noise</code>, <code>missing</code>. Texts: <code>typos</code>, <code>drop words</code>, <code>shorten</code>.</li>
+<li><code>test result on TABLE as outside</code> tests the finished model on data from another place. Copies of training rows are left out first. All figures work on <code>outside</code>.</li>
+<li><code>calibrate result</code> makes the class scores honest (temperature scaling, learned from held-out training rows). The answers stay the same.</li>
+<li><code>measure cost of result</code> shows parameters, size, training time and time for one answer.</li>
+<li><code>take "random forest" from result as forest</code> gives the figures and scores of a model that did not win.</li>
+<li><code>report result to "paper"</code> writes all tables as <code>.csv</code> and <code>.tex</code>, all figures, <code>settings.json</code> with the library versions, and a text report.</li>
+</ul>
+<h2 id="6-preprocessing">6. Preprocessing</h2>
+<p><strong>Image steps</strong> change one picture at a time: <code>crop border</code>, <code>pad square</code>, <code>resize 224</code>, <code>grayscale</code>, <code>denoise 3</code>, <code>blur 5</code>, <code>clahe 2</code>, <code>equalize</code>, <code>stretch contrast</code>, <code>gamma 1.5</code>, <code>sharpen</code>, <code>balance color</code>, <code>remove hair</code>, <code>edges</code>, <code>threshold</code>. <code>remove hair</code> takes out thin dark lines and leaves large dark spots as they are. A very small dark spot can still look like a hair, so look at the saved figure before you train.</p>
+<p><strong>Text steps</strong> change one text at a time: <code>fix unicode</code>, <code>remove html</code>, <code>remove links</code>, <code>remove names</code>, <code>remove hashtags</code>, <code>remove emojis</code>, <code>lowercase</code>, <code>remove numbers</code>, <code>remove punctuation</code>, <code>shorten repeats</code>, <code>remove stopwords</code> (English and Bangla), <code>fix spaces</code>.</p>
+<div class="hl"><pre><span></span><span class="k">preprocess</span> <span class="n">image</span> <span class="ow">in</span> <span class="n">data</span> <span class="kp">using</span> <span class="n">crop</span> <span class="n">border</span><span class="p">,</span> <span class="n">resize</span> <span class="mi">224</span><span class="p">,</span> <span class="n">clahe</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharpen</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"new_images"</span>
+<span class="k">preprocess</span> <span class="n">headline</span> <span class="ow">in</span> <span class="n">news</span> <span class="kp">using</span> <span class="n">fix</span> <span class="n">unicode</span><span class="p">,</span> <span class="n">remove</span> <span class="n">links</span><span class="p">,</span> <span class="n">remove</span> <span class="n">emojis</span>
+</pre></div>
+
+
+<p><strong>Data steps</strong> learn from data, so they stand inside <code>predict</code> and see training rows only: <code>fill median</code> (or mean, most common, nearest), <code>clip outliers</code>, <code>fix skew</code>, <code>make bins 5</code>, <code>scale standard</code> (or minmax, robust, none), <code>combine columns</code>, <code>join rare 1%</code>, <code>encode onehot</code> (or target, ordinal), <code>drop correlated 95</code>, <code>select 20 best</code>, <code>pca 10</code>, <code>balance smote</code> (or oversample, undersample). They always run in this order.</p>
+<div class="hl"><pre><span></span><span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">using</span> <span class="n">xgboost</span>
+    <span class="n">prepare</span> <span class="k">with</span> <span class="n">fill</span> <span class="n">median</span><span class="p">,</span> <span class="n">clip</span> <span class="n">outliers</span><span class="p">,</span> <span class="n">scale</span> <span class="n">robust</span><span class="p">,</span> <span class="n">balance</span> <span class="n">smote</span>
+    <span class="k">as</span> <span class="n">result</span>
+<span class="k">plot</span> <span class="n">preparation</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"steps"</span>
+</pre></div>
+
+
+<h2 id="7-figures">7. Figures</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>Kinds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tables</td>
+<td><code>histogram</code>, <code>bar</code>, <code>scatter</code>, <code>line</code>, <code>box</code>, <code>correlation</code></td>
+</tr>
+<tr>
+<td>Results with classes</td>
+<td><code>confusion matrix</code>, <code>roc curve</code>, <code>precision recall curve</code>, <code>calibration</code>, <code>class scores</code>, <code>scores</code>, <code>comparison</code></td>
+</tr>
+<tr>
+<td>Results with amounts</td>
+<td><code>errors</code>, <code>residuals</code>, <code>scores</code>, <code>comparison</code></td>
+</tr>
+<tr>
+<td>Why the model decides</td>
+<td><code>importance</code>, <code>shap</code> (classic models), <code>lime</code> (one row, text or image at a time), <code>gradcam</code> (image models)</td>
+</tr>
+<tr>
+<td>Masks</td>
+<td><code>masks</code> (test images from the worst to the best score), <code>mask scores</code></td>
+</tr>
+<tr>
+<td>Deep training</td>
+<td><code>training curve</code></td>
+</tr>
+<tr>
+<td>All models, after <code>validate result</code></td>
+<td><code>statistics</code> (differences with intervals), <code>pairs</code> (every pair), <code>ranks</code> (critical difference), <code>roc curves</code></td>
+</tr>
+<tr>
+<td>Several seeds</td>
+<td><code>seeds</code></td>
+</tr>
+<tr>
+<td>After <code>stress result</code></td>
+<td><code>robustness</code></td>
+</tr>
+<tr>
+<td>Size and speed</td>
+<td><code>cost</code></td>
+</tr>
+<tr>
+<td>A study from <code>ablate</code></td>
+<td><code>ablation</code>: <code>plot ablation of study</code></td>
+</tr>
+<tr>
+<td>False score</td>
+<td><code>leakage</code>, after <code>measure leakage of result</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="hl"><pre><span></span><span class="k">plot</span> <span class="n">histogram</span> <span class="kp">of</span> <span class="n">age</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">by</span> <span class="n">sex</span> <span class="kp">save</span> <span class="kp">as</span> <span class="s2">"age.png"</span>
+<span class="k">plot</span> <span class="n">scatter</span> <span class="kp">of</span> <span class="n">age</span> <span class="ow">and</span> <span class="n">density</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">by</span> <span class="n">label</span>
+<span class="k">plot</span> <span class="n">correlation</span> <span class="kp">of</span> <span class="n">df</span>
+<span class="k">plot</span> <span class="n">roc</span> <span class="n">curve</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">as</span> <span class="s2">"roc.png"</span>
+</pre></div>
+
+
+<h3>How figures are drawn and saved</h3>
+<p>P2 draws every figure with <strong>Plotly</strong>: EDA, preprocessing, scores, statistics, SHAP, LIME, Grad-CAM and masks. In a notebook, move the mouse over a point to read its value, click a name in the legend to hide a line, and press the camera button to save a sharp PNG. A still picture stays in its place where the browser cannot load Plotly.</p>
+<div class="hl"><pre><span></span><span class="k">draw</span> <span class="kp">with</span> <span class="kp">plotly</span> <span class="kp">scale</span> <span class="mi">4</span> <span class="kp">width</span> <span class="mi">920</span>
+<span class="k">plot</span> <span class="n">statistics</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">as</span> <span class="s2">"statistics.png"</span>
+<span class="k">draw</span> <span class="kp">with</span> <span class="kp">plotly</span> <span class="kp">without</span> <span class="kp">titles</span> <span class="kp">html</span>
+<span class="k">plot</span> <span class="kp">all</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"figures"</span>
+</pre></div>
+
+
+<ul>
+<li>The PNG has <code>scale</code> times <code>width</code> pixels: 4 × 920 = 3,680 pixels. That is 514 dpi at the full IEEE page width of 7.16 inches.</li>
+<li>The endings <code>.png</code>, <code>.jpg</code>, <code>.webp</code>, <code>.pdf</code>, <code>.svg</code> and <code>.html</code> work.</li>
+<li><code>without titles</code> is for papers, where the caption stands below the figure. <code>html</code> also saves an interactive file. Keep <code>plotly.min.js</code>, which P2 writes beside these files. <code>save as "a.html"</code> saves only that.</li>
+<li>PNG files need Kaleido, which comes with P2, and a Chrome browser. In a notebook P2 gets what is missing, so switch the Internet on. On your computer write <code>plotly_get_chrome</code> in the terminal if you have no Chrome.</li>
+<li>Where no Chrome can be found, P2 saves <code>.html</code> files and tells you the reason.</li>
+</ul>
+<h3>Why did the model say that?</h3>
+<p><code>plot lime of result</code> takes two right and two wrong test rows, if there are so many. It changes each of them many times, asks the model again and shows what spoke for the answer (blue) and what spoke against it (orange). For tables these are the columns, for texts the words and for images small squares. <code>plot shap of result</code> shows the same for all test rows of a classic model.</p>
+<p><code>explore</code> draws up to 15 figures for tables, 12 for images and 12 for text.</p>
+<h2 id="8-mistakes-that-p2-blocks">8. Mistakes that P2 blocks</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>What P2 does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scaling, filling, encoding or SMOTE before the split</td>
+<td>cannot happen in <code>predict</code></td>
+</tr>
+<tr>
+<td>Rows with the same ID in training and test</td>
+<td><strong>fixes</strong> it when an ID column repeats, by its name or by testing it</td>
+</tr>
+<tr>
+<td>Old and new rows mixed</td>
+<td><strong>fixes</strong> it when neighbouring dates tell on each other; else shows a note</td>
+</tr>
+<tr>
+<td>Copies of one image on both sides</td>
+<td><strong>fixes</strong> it: exact copies and near copies (resized, recompressed, recoloured, cropped, flipped or turned)</td>
+</tr>
+<tr>
+<td>Copies of one text on both sides</td>
+<td><strong>fixes</strong> it: the same words, or at least 80% of them</td>
+</tr>
+<tr>
+<td>Repeated rows on both sides</td>
+<td><strong>fixes</strong> it</td>
+</tr>
+<tr>
+<td>Training images that are also in the given test folder</td>
+<td><strong>fixes</strong> it: removes them from training</td>
+</tr>
+<tr>
+<td>A column that gives away the answer</td>
+<td>leaves it out and tells you</td>
+</tr>
+<tr>
+<td>A column that alone predicts the answer almost perfectly</td>
+<td><strong>warns</strong>, because it may be allowed</td>
+</tr>
+<tr>
+<td>IDs and row numbers as input</td>
+<td>leaves them out and tells you</td>
+</tr>
+<tr>
+<td>Choosing a model by its test score</td>
+<td>the winner is chosen without the test rows</td>
+</tr>
+<tr>
+<td>Testing many set-ups on the same test rows</td>
+<td>remembers them, warns and widens the 95% interval</td>
+</tr>
+<tr>
+<td>A new column made from a whole column, such as <code>x - x.mean()</code></td>
+<td><strong>stops</strong> and explains</td>
+</tr>
+<tr>
+<td><code>fit_transform</code> before <code>train_test_split</code> in Python lines</td>
+<td>warns</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Rows of one person or thing</h3>
+<p>P2 looks for columns whose values repeat, such as <code>item_id</code>, <code>UserID</code>, <code>subject</code>, <code>customer no</code> or <code>plot_id</code>. For other columns it makes a test: is a small model better when rows with the same value are on both sides? If yes, and the values look like codes, P2 keeps them together. If the values are words, such as towns, P2 warns and shows the words to add.</p>
+<p>We checked this on 406 real tables. P2 found 49 of the 64 true ID columns; for most of the others the test showed no gain from mixing. It also grouped 8 columns that were not on the list, nearly all of them real things such as firms. So look at the <code>FIXED</code> lines, and use <code>group by</code> when you know the right column.</p>
+<p>Two IDs can cross each other: every student answers every question. Then P2 keeps the first one apart and warns about the second.</p>
+<h3>Test memory</h3>
+<p>P2 writes down every look at the test rows in a small file. It recognises the dataset again after a restart, with another seed, in another row order, with a few columns removed, or after rows were added or filtered. Running the same program twice counts once.</p>
+<p>After several looks the best test score is partly luck. P2 then widens the 95% interval (Bonferroni correction), so the result stays honest.</p>
+<ul>
+<li><code>p2 memory</code> shows the history. The file is <code>~/.p2/test_memory.json</code>, on Kaggle <code>/kaggle/working/p2_test_memory.json</code>.</li>
+<li>It holds short marks and scores, not your rows. Delete it to forget everything.</li>
+<li><code>P2_MEMORY=path</code> moves the file, <code>P2_MEMORY=off</code> switches it off.</li>
+<li>Colab deletes its files when the machine stops. Set <code>P2_MEMORY</code> to a file in Google Drive to keep the memory.</li>
+<li>To recognise a filtered table P2 needs a column with many different values, such as measurements, texts or images, or rows that mostly differ.</li>
+</ul>
+<h3>False-score report</h3>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">dataset</span> <span class="n">wine</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="k">predict</span> <span class="n">target</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">using</span> <span class="n">random</span> <span class="n">forest</span> <span class="kp">folds</span> <span class="mi">3</span> <span class="kp">prepare</span> <span class="kp">with</span> <span class="n">balance</span> <span class="n">smote</span> <span class="kp">as</span> <span class="n">result</span>
+<span class="k">measure</span> <span class="n">leakage</span> <span class="kp">of</span> <span class="n">result</span> <span class="n">times</span> <span class="mi">3</span>
+<span class="k">plot</span> <span class="n">leakage</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">as</span> <span class="s2">"leakage.png"</span>
+</pre></div>
+
+
+<p>P2 trains the winner again on random splits of the training rows, once with its repairs and once for each mistake it prevented. The difference is the false gain. The test rows stay closed.</p>
+<h3>Near copies</h3>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">images</span> <span class="kp">from</span><span class="w"> </span><span class="s2">"dataset"</span> <span class="kp">as</span> <span class="n">data</span>
+<span class="k">find</span> <span class="n">copies</span> <span class="ow">in</span> <span class="n">data</span> <span class="kp">as</span> <span class="n">copies</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"figures"</span>
+<span class="k">show</span> <span class="n">copies</span>
+</pre></div>
+
+
+<p>P2 compares small gray versions of all images, block by block. We tested it on 170 pieces of photos that were not used to set the limits:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Copies found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mirrored, turned by 90 or 180 degrees, made gray</td>
+<td>99 to 100%</td>
+</tr>
+<tr>
+<td>Half or double size, JPEG quality 40</td>
+<td>96 to 97%</td>
+</tr>
+<tr>
+<td>Stronger contrast, blur, noise, brighter</td>
+<td>91 to 95%</td>
+</tr>
+<tr>
+<td>10% cut off</td>
+<td>85%</td>
+</tr>
+<tr>
+<td>Turned by 5 degrees</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>4% cut off on one side</td>
+<td>79%</td>
+</tr>
+<tr>
+<td>JPEG quality 15</td>
+<td>78%</td>
+</tr>
+<tr>
+<td>A small logo</td>
+<td>59%</td>
+</tr>
+</tbody>
+</table></div>
+<p>It joined no two different originals among 14,365 pairs. Very plain images, such as nearly empty scans, can still be joined by mistake now and then. The search covers up to 40,000 images. In a table with running text, <code>find copies</code> lists copied texts.</p>
+<p>P2 cannot know the meaning of a column. A column that was filled in after the answer was known can still leak. Leave it out yourself with <code>without</code>.</p>
+<h2 id="9-error-messages">9. Error messages</h2>
+<p>P2 reads the whole file before it starts and shows every mistake it finds:</p>
+<div class="hl"><pre><span></span>work.p2, line 3
+    predict label frm df using random forest as result
+                    ^
+P2 expected the word 'from' here but found 'frm'.
+    Write it like:  predict label from df using random forest, xgboost without name
+    More forms:     p2 help predict
+
+work.p2, line 5
+    plot roc curv of result
+             ^
+P2 expected the word 'of' here but found 'curv'.
+    Write it like:  plot histogram of age from df      plot scatter of age and density from df by sex
+    More forms:     p2 help plot
+
+2 mistakes found. The program was not started.
+</pre></div>
+
+
+<h2 id="10-the-p2-command">10. The <code>p2</code> command</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p2</code></td>
+<td>open the prompt; leave with <code>exit()</code></td>
+</tr>
+<tr>
+<td><code>p2 run file.p2</code> or <code>p2 file.p2</code></td>
+<td>run a program</td>
+</tr>
+<tr>
+<td><code>p2 check file.p2</code></td>
+<td>look for mistakes without running</td>
+</tr>
+<tr>
+<td><code>p2 build file.p2</code></td>
+<td>write the same program as a normal <code>.py</code> file</td>
+</tr>
+<tr>
+<td><code>p2 test folder</code></td>
+<td>run programs that say in comments what they must print</td>
+</tr>
+<tr>
+<td><code>p2 help [word]</code></td>
+<td>all sentences, or one</td>
+</tr>
+<tr>
+<td><code>p2 memory</code></td>
+<td>show how often the test rows of each dataset were opened</td>
+</tr>
+<tr>
+<td><code>p2 always on</code></td>
+<td>switch P2 on in every notebook of this computer. <code>p2 always off</code> switches it off</td>
+</tr>
+<tr>
+<td><code>p2 doctor</code></td>
+<td>show which libraries are installed</td>
+</tr>
+</tbody>
+</table></div>
+<p>A test program looks like this:</p>
+<div class="hl"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span>
+<span class="c1"># prints: 5</span>
+</pre></div>
+
+
+<p>Exit codes: 0 fine, 64 wrong command, 65 mistake in the program text, 66 file not found, 70 failed while running.</p>
+<h2 id="11-complete-examples">11. Complete examples</h2>
+<p><strong>Research paper on a CSV file, CPU only</strong></p>
+<div class="hl"><pre><span></span><span class="k">seed</span> <span class="mi">42</span>
+<span class="k">load</span> <span class="s2">"customers.csv"</span> <span class="kp">as</span> <span class="n">customers</span>
+<span class="k">explore</span> <span class="n">customers</span> <span class="k">for</span> <span class="n">stays</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"eda"</span>
+<span class="k">predict</span> <span class="n">stays</span> <span class="kp">from</span><span class="w"> </span><span class="nn">customers</span>
+    <span class="n">using</span> <span class="n">logistic</span> <span class="n">regression</span><span class="p">,</span> <span class="n">random</span> <span class="n">forest</span><span class="p">,</span> <span class="n">xgboost</span><span class="p">,</span> <span class="n">lightgbm</span>
+    <span class="n">seeds</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">123</span>
+    <span class="n">folds</span> <span class="mi">5</span>
+    <span class="k">as</span> <span class="n">result</span>
+<span class="k">validate</span> <span class="n">result</span>
+<span class="k">ablate</span> <span class="n">result</span> <span class="kp">without</span> <span class="n">price</span><span class="p">,</span> <span class="n">calls</span> <span class="o">+</span> <span class="n">messages</span> <span class="kp">called</span> <span class="s2">"contact"</span> <span class="kp">seeds</span> <span class="mi">42</span> <span class="kp">as</span> <span class="n">study</span>
+<span class="k">stress</span> <span class="n">result</span>
+<span class="k">measure</span> <span class="n">cost</span> <span class="kp">of</span> <span class="n">result</span>
+<span class="k">report</span> <span class="n">result</span> <span class="kp">to</span> <span class="s2">"paper"</span>
+</pre></div>
+
+
+<p><strong>Table</strong></p>
+<div class="hl"><pre><span></span><span class="k">seed</span> <span class="mi">42</span>
+<span class="k">load</span> <span class="s2">"records.csv"</span> <span class="kp">as</span> <span class="n">df</span>
+<span class="k">clean</span> <span class="n">df</span>
+<span class="k">explore</span> <span class="n">df</span> <span class="k">for</span> <span class="n">label</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"eda"</span>
+<span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">df</span> <span class="kp">using</span> <span class="n">logistic</span> <span class="n">regression</span><span class="p">,</span> <span class="n">random</span> <span class="n">forest</span><span class="p">,</span> <span class="n">xgboost</span>
+    <span class="n">prepare</span> <span class="k">with</span> <span class="n">clip</span> <span class="n">outliers</span><span class="p">,</span> <span class="n">balance</span> <span class="n">smote</span>
+    <span class="n">tune</span> <span class="mi">20</span>
+    <span class="k">as</span> <span class="n">result</span>
+<span class="k">plot</span> <span class="kp">all</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"figures"</span>
+<span class="k">save</span> <span class="n">result</span> <span class="kp">to</span> <span class="s2">"model.joblib"</span>
+<span class="k">save</span> <span class="n">result</span> <span class="kp">to</span> <span class="s2">"table.tex"</span>
+</pre></div>
+
+
+<p><strong>Images in class folders</strong></p>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">images</span> <span class="kp">from</span><span class="w"> </span><span class="s2">"dataset"</span> <span class="kp">as</span> <span class="n">data</span>
+<span class="k">explore</span> <span class="n">data</span> <span class="k">for</span> <span class="n">label</span>
+<span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">data</span> <span class="kp">using</span> <span class="n">resnet50</span><span class="p">,</span> <span class="n">efficientnet</span> <span class="n">b0</span><span class="p">,</span> <span class="n">vit</span> <span class="kp">epochs</span> <span class="mi">10</span> <span class="kp">batch</span> <span class="mi">32</span> <span class="n">flip</span> <span class="kp">as</span> <span class="n">result</span>
+<span class="k">plot</span> <span class="kp">all</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"figures"</span>
+</pre></div>
+
+
+<p><strong>Bangla text</strong></p>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="s2">"news.csv"</span> <span class="kp">as</span> <span class="n">news</span>
+<span class="k">preprocess</span> <span class="n">headline</span> <span class="ow">in</span> <span class="n">news</span> <span class="kp">using</span> <span class="n">fix</span> <span class="n">unicode</span><span class="p">,</span> <span class="n">remove</span> <span class="n">links</span><span class="p">,</span> <span class="n">remove</span> <span class="n">emojis</span>
+<span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">news</span> <span class="kp">using</span> <span class="n">banglabert</span><span class="p">,</span> <span class="n">logistic</span> <span class="n">regression</span> <span class="kp">as</span> <span class="n">result</span>
+</pre></div>
+
+
+<p><strong>Image + text</strong></p>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="s2">"memes.csv"</span> <span class="kp">as</span> <span class="n">memes</span>
+<span class="k">attach</span> <span class="kp">images</span> <span class="kp">from</span><span class="w"> </span><span class="s2">"images"</span> <span class="kp">to</span> <span class="n">memes</span> <span class="kp">using</span> <span class="n">filename</span>
+<span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">memes</span> <span class="kp">using</span> <span class="n">resnet50</span> <span class="o">+</span> <span class="n">banglabert</span><span class="p">,</span> <span class="n">banglabert</span><span class="p">,</span> <span class="n">resnet50</span> <span class="kp">as</span> <span class="n">result</span>
+</pre></div>
+
+
+<p><strong>PDF files</strong></p>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">pdfs</span> <span class="kp">from</span><span class="w"> </span><span class="s2">"documents"</span> <span class="kp">as</span> <span class="n">docs</span>
+<span class="k">predict</span> <span class="n">label</span> <span class="kp">from</span><span class="w"> </span><span class="nn">docs</span> <span class="kp">as</span> <span class="n">result</span>
+</pre></div>
+
+
+<p><strong>Use a saved model</strong></p>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">model</span> <span class="s2">"model.joblib"</span> <span class="kp">as</span> <span class="n">result</span>
+<span class="k">load</span> <span class="s2">"new_records.csv"</span> <span class="kp">as</span> <span class="n">new_rows</span>
+<span class="k">apply</span> <span class="n">result</span> <span class="kp">to</span> <span class="n">new_rows</span> <span class="kp">as</span> <span class="n">answers</span>
+<span class="k">save</span> <span class="n">answers</span> <span class="kp">to</span> <span class="s2">"answers.csv"</span>
+</pre></div>
+
+
+<p><strong>Scores over time</strong></p>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="s2">"sales.csv"</span> <span class="kp">as</span> <span class="n">sales</span>
+<span class="k">predict</span> <span class="n">price</span> <span class="kp">from</span><span class="w"> </span><span class="nn">sales</span> <span class="kp">using</span> <span class="n">lightgbm</span><span class="p">,</span> <span class="n">linear</span> <span class="kp">model</span> <span class="ow">in</span> <span class="kp">order</span> <span class="kp">of</span> <span class="n">date</span> <span class="kp">as</span> <span class="n">result</span>
+<span class="k">measure</span> <span class="n">leakage</span> <span class="kp">of</span> <span class="n">result</span>
+</pre></div>
+
+
+<p><strong>Masks</strong></p>
+<div class="hl"><pre><span></span><span class="k">load</span> <span class="kp">images</span> <span class="kp">from</span><span class="w"> </span><span class="s2">"images"</span> <span class="kp">as</span> <span class="n">data</span>
+<span class="k">attach</span> <span class="kp">masks</span> <span class="kp">from</span><span class="w"> </span><span class="s2">"masks"</span> <span class="kp">to</span> <span class="n">data</span>
+<span class="k">predict</span> <span class="n">mask</span> <span class="kp">from</span><span class="w"> </span><span class="nn">data</span> <span class="kp">using</span> <span class="n">unet</span> <span class="o">+</span> <span class="n">resnet34</span> <span class="kp">epochs</span> <span class="mi">30</span> <span class="n">flip</span> <span class="kp">as</span> <span class="n">result</span>
+<span class="k">plot</span> <span class="kp">all</span> <span class="kp">of</span> <span class="n">result</span> <span class="kp">save</span> <span class="kp">to</span> <span class="s2">"figures"</span>
+</pre></div>
+
+
+<h2 id="12-limits">12. Limits</h2>
+<ul>
+<li>P2 is not faster than Python. The heavy work is done by scikit-learn and PyTorch, and P2's own checks take some extra seconds.</li>
+<li>There is no object detection, forecasting from earlier values, or image generation. Use Python lines for these.</li>
+<li>P2 finds most hidden leaks, not all. Copies with a logo or a strong crop, IDs with unusual names and columns filled in after the answer can be missed.</li>
+<li>Scanned PDFs need Tesseract and <code>pip install "p2lang[scan]"</code>. Text read from scans has mistakes. Old Bangla fonts such as SutonnyMJ give wrong letters.</li>
+<li>Bangla text in figures needs a Bangla font on the computer.</li>
+<li><code>prepare with drop correlated, select, pca, balance</code> works for classic models only.</li>
+<li><code>measure leakage</code>, <code>stress</code>, <code>test ... on</code>, <code>calibrate</code>, <code>augment with</code>, <code>runs in</code> and <code>split by</code> do not work for masks yet.</li>
+<li>Training uses one GPU.</li>
+<li>A time limit is checked between two trainings, not inside one.</li>
+</ul></main></div></body></html>
