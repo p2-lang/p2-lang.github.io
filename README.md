@@ -86,7 +86,7 @@ Everything about the language is in the [guide](https://p2-lang.github.io/guide.
 
 ## Author
 
-<img src="assets/readme/author.png" alt="Nafees Al Mahadi, developer of P2, AI/ML researcher, Dhaka, Bangladesh. Final-year student of Computer Science and Engineering at IUBAT and Founding Chairperson of the IEEE Computational Intelligence Society Student Branch Chapter there." width="100%">
+<img src="assets/readme/author.png" alt="Developer of P2, AI/ML researcher, nafeesalmahadi007@gmail.com" width="100%">
 
 <p align="center">
 <a href="https://nafeesalmahadi.github.io"><img src="assets/readme/me_website.png" alt="Website" height="38"></a>
