@@ -73,8 +73,8 @@ More in [How P2 works](https://github.com/p2-lang/p2lang/blob/main/docs/how-it-w
 | Every other Linux, macOS | `curl -fsSL https://p2-lang.github.io/install.sh \| sh` |
 | Windows | `powershell -ExecutionPolicy Bypass -c "irm https://p2-lang.github.io/install.ps1 \| iex"` |
 | Your own Python environment | `pip install p2lang`, or `pip install "p2lang[all]"` for deep models |
-| VS Code (Visual Studio Code) | download `p2-language-1.0.0.vsix` from the [website](https://p2-lang.github.io/#vscode), then **Extensions**, the three dots, **Install from VSIX** |
-| VSCodium | the same file and the same steps, or `codium --install-extension p2-language-1.0.0.vsix` |
+| VS Code (Visual Studio Code) | open **Extensions**, search for **P2 Language** and press **Install**, or `code --install-extension nafeesalmahadi.p2-language` ([store page](https://marketplace.visualstudio.com/items?itemName=nafeesalmahadi.p2-language)) |
+| VSCodium | download `p2-language-1.0.0.vsix` from the [website](https://p2-lang.github.io/#vscodium), then **Extensions**, the three dots, **Install from VSIX** |
 
 The name for pip is `p2lang`. The package called `p2` is another program. After the installation `p2` opens the prompt, `p2 run file.p2` runs a program, `p2 help` shows every sentence and `p2 always on` switches P2 on in every notebook of your computer.
 
